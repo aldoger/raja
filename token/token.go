@@ -41,6 +41,7 @@ const (
 	SALAH  = "FALSE"
 	JIKA   = "JIKA"
 	MAKA   = "MAKA"
+	SELAIN = "SELAIN"
 	BALIK  = "KEMBALIKAN"
 )
 
@@ -50,6 +51,7 @@ var keywords = map[string]TokenType{
 	"salah":      SALAH,
 	"jika":       JIKA,
 	"maka":       MAKA,
+	"selain":     SELAIN,
 	"kembalikan": BALIK,
 }
 
