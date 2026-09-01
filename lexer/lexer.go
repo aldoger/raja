@@ -67,12 +67,31 @@ func (l *Lexer) readIdentifier() string {
 	return l.input[position:l.position]
 }
 
+func (l *Lexer) readAnnotation() string {
+	position := l.position
+	for l.peekChar() != ']' {
+		l.readChar()
+	}
+	l.readChar()
+	return l.input[position:l.position]
+}
+
 func (l *Lexer) NextToken() token.Token {
 	var tok token.Token
 
 	l.skipWhitespace()
 
 	switch l.ch {
+	case '[':
+		l.readChar()
+		annot := l.readAnnotation()
+
+		if annot == "primer" {
+			return token.Token{
+				Type:    token.PRIMER,
+				Literal: annot,
+			}
+		}
 	case '=':
 		if l.peekChar() == '=' {
 			ch := l.ch

@@ -10,6 +10,7 @@ type Token struct {
 const (
 	ILLEGAL = "ILLEGAL"
 	EOF     = "EOF"
+	PRIMER  = "primer"
 
 	// Identifiers
 	IDENT = "IDENT" // add, foobar, x, y, ...
@@ -46,6 +47,7 @@ const (
 )
 
 var keywords = map[string]TokenType{
+	"primer":     PRIMER,
 	"buat":       BUAT,
 	"benar":      BENAR,
 	"salah":      SALAH,
